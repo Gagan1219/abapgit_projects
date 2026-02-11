@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZR_ZAS_HOPCART01'
+@MappingRole: true
+define role ZR_ZAS_HOPCART01 {
+  grant select on ZR_ZAS_HOPCART01
+  where TRUE;
+}

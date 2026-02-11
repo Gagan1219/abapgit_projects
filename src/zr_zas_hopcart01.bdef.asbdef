@@ -1,0 +1,60 @@
+managed implementation in class ZBP_R_ZAS_HOPCART01 unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_ZAS_HOPCART01 alias ZrZasHopcart01
+persistent table zzas_hopcart01
+extensible
+draft table zzas_hopcart01_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( readonly )
+  OrderUUID,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt,
+  PurchaseRequisition,
+  PrCreationDate,
+  DeliveryDate;
+
+
+  field ( numbering : managed )
+  OrderUUID;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zzas_hopcart01 corresponding extensible
+    {
+      OrderUUID           = order_uuid;
+      OrderID             = order_id;
+      OrderedItem         = ordered_item;
+      Price               = price;
+      TotalPrice          = total_price;
+      Currency            = currency;
+      OrderQuantity       = order_quantity;
+      DeliveryDate        = delivery_date;
+      OverallStatus       = overall_status;
+      Notes               = notes;
+      CreatedBy           = created_by;
+      CreatedAt           = created_at;
+      LastChangedBy       = last_changed_by;
+      LastChangedAt       = last_changed_at;
+      LocalLastChangedAt  = local_last_changed_at;
+      PurchaseRequisition = purchase_requisition;
+      PrCreationDate      = pr_creation_date;
+    }
+
+}
